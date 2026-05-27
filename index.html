@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Mission Control</title>
+  <!-- Importing a cute, highly legible handwritten font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Courier+Prime&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Minimalist, soft color palette */
+      --bg-color: #faf9f6;
+      --card-bg: #ffffff;
+      --border-color: #e8e7e3;
+      --text-main: #3c3b38;
+      --text-muted: #8c8a82;
+      --btn-bg: #f5f4f0;
+      --btn-hover: #ebeae4;
+      
+      /* Default font pairing styles */
+      --font-family: 'Fredoka', sans-serif; /* Start with clean handwritten */
+    }
+
+    /* System class overrides for toggling fonts */
+    body.font-handwritten {
+      --font-family: 'Fredoka', sans-serif;
+    }
+    body.font-typewriter {
+      --font-family: 'Courier Prime', monospace;
+    }
+
+    body {
+      background-color: transparent;
+      font-family: var(--font-family);
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-main);
+      transition: font-family 0.2s ease;
+    }
+
+    .widget-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      width: 320px;
+      position: relative;
+    }
+
+    /* Top Action Bar Group */
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .header {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .action-icons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--text-muted);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      color: var(--text-main);
+      background-color: var(--btn-bg);
+    }
+
+    /* Configuration Panel Styling */
+    .config-panel {
+      display: none;
+      background: var(--btn-bg);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .config-panel h4 { 
+      margin: 0 0 10px 0; 
+      font-size: 12px; 
+      color: var(--text-muted); 
+      text-transform: uppercase; 
+      letter-spacing: 0.05em; 
+    }
+    .config-input {
+      width: 90%;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: var(--font-family);
+      font-size: 13px;
+    }
+    .save-btn {
+      background-color: var(--text-main);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: var(--font-family);
+    }
+
+    /* Counter Rows */
+    .mission-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .mission-label {
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Rounded Minimalist Buttons */
+    .counter-btn {
+      background-color: var(--btn-bg);
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.1s ease;
+    }
+    .counter-btn:hover { background-color: var(--btn-hover); }
+
+    .counter-val {
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Dynamic Rocket Graphic Panel */
+    .progress-container {
+      margin-top: 24px;
+      border-top: 2px dashed var(--border-color);
+      padding-top: 20px;
+    }
+
+    .rocket-track {
+      font-family: monospace; /* Keep tracks lined up cleanly */
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    .finished-text {
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body class="font-handwritten"> <!-- Defaulting to Handwritten view -->
+
+  <div class="widget-card">
+    <div class="top-actions">
+      <h3 class="header">🚀 MISSION LOG</h3>
+      <div class="action-icons">
+        <!-- Font Toggle Button -->
+        <button class="icon-btn" onclick="toggleFont()" title="Switch Font">🔤</button>
+        <!-- Gear Config Button -->
+        <button class="icon-btn" onclick="toggleConfig()" title="Customize Tasks">⚙️</button>
+      </div>
+    </div>
+    
+    <!-- Config Menu -->
+    <div class="config-panel" id="configPanel">
+      <h4>Edit Missions:</h4>
+      <input type="text" class="config-input" id="input0" value="⚽ Sport">
+      <input type="text" class="config-input" id="input1" value="🏛️ Museum">
+      <input type="text" class="config-input" id="input2" value="🌳 Hike">
+      <input type="text" class="config-input" id="input3" value="🍔 Cooking">
+      <input type="text" class="config-input" id="input4" value="📚 Library">
+      <button class="save-btn" onclick="saveMissions()">Save Layout</button>
+    </div>
+
+    <!-- Active Counters -->
+    <div id="missionsContainer"></div>
+
+    <!-- Progress Track -->
+    <div class="progress-container">
+      <div class="rocket-track" id="rocket-display"></div>
+    </div>
+  </div>
+
+  <script>
+    let defaultMissions = ["⚽ Sport", "🏛️ Museum", "🌳 Hike", "🍔 Cooking", "📚 Library"];
+    
+    // Load state memory
+    let currentMissions = JSON.parse(localStorage.getItem('familyMissions')) || defaultMissions;
+    let scores = JSON.parse(localStorage.getItem('familyScores')) || [0, 0, 0, 0, 0];
+    let preferredFont = localStorage.getItem('widgetFont') || 'handwritten';
+    
+    const maxPerMission = 4;
+    const totalMaxPoints = 20;
+
+    // Apply preferred font family layout on initialization
+    document.body.className = `font-${preferredFont}`;
+
+    function renderMissions() {
+      const container = document.getElementById('missionsContainer');
+      container.innerHTML = '';
+      
+      currentMissions.forEach((mission, index) => {
+        container.innerHTML += `
+          <div class="mission-row">
+            <div class="mission-label">${mission}</div>
+            <div class="controls">
+              <button class="counter-btn" onclick="changeCount(${index}, -1)">-</button>
+              <span class="counter-val" id="val-${index}">${scores[index]}/4</span>
+              <button class="counter-btn" onclick="changeCount(${index}, 1)">+</button>
+            </div>
+          </div>
+        `;
+        document.getElementById(`input${index}`).value = mission;
+      });
+      updateRocketBar();
+    }
+
+    function changeCount(index, amount) {
+      if (scores[index] + amount >= 0 && scores[index] + amount <= maxPerMission) {
+        scores[index] += amount;
+        document.getElementById(`val-${index}`).innerText = `${scores[index]}/4`;
+        localStorage.setItem('familyScores', JSON.stringify(scores));
+        updateRocketBar();
+      }
+    }
+
+    function updateRocketBar() {
+      const totalPoints = scores.reduce((a, b) => a + b, 0);
+      const percent = totalPoints / totalMaxPoints;
+      
+      const barLength = 8;
+      const filled = Math.round(percent * barLength);
+      const empty = barLength - filled;
+      const display = document.getElementById('rocket-display');
+      
+      if (totalPoints >= totalMaxPoints) {
+        display.className = "finished-text";
+        display.innerText = "🪐 MISSION ACCOMPLISHED 🚀✨";
+      } else {
+        display.className = "rocket-track";
+        display.innerText = `${"░".repeat(empty)}🚀${"▬".repeat(filled)} 🔥 ${Math.round(percent * 100)}%`;
+      }
+    }
+
+    function toggleConfig() {
+      const panel = document.getElementById('configPanel');
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function toggleFont() {
+      const currentClass = document.body.className;
+      if (currentClass === 'font-handwritten') {
+        document.body.className = 'font-typewriter';
+        localStorage.setItem('widgetFont', 'typewriter');
+      } else {
+        document.body.className = 'font-handwritten';
+        localStorage.setItem('widgetFont', 'handwritten');
+      }
+      // Re-render form inputs to match styling
+      renderMissions();
+    }
+
+    function saveMissions() {
+      for (let i = 0; i < 5; i++) {
+        currentMissions[i] = document.getElementById(`input${i}`).value;
+      }
+      localStorage.setItem('familyMissions', JSON.stringify(currentMissions));
+      scores = [0, 0, 0, 0, 0];
+      localStorage.setItem('familyScores', JSON.stringify(scores));
+      
+      renderMissions();
+      toggleConfig();
+    }
+
+    renderMissions();
+  </script>
+</body>
+</html>
