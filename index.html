@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monthly Mission Control</title>
+  <title>Family Flight Log</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Courier+Prime&display=swap" rel="stylesheet">
+  <!-- Swapped to Gaegu: An incredibly cool, clean, modern handwritten font -->
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Courier+Prime&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-color: #faf9f6;
       --card-bg: #ffffff;
       --border-color: #e8e7e3;
       --text-main: #3c3b38;
       --text-muted: #8c8a82;
-      --accent-color: #3c3b38;
       --btn-bg: #f5f4f0;
       --btn-hover: #ebeae4;
-      --font-family: 'Fredoka', sans-serif;
+      --font-family: 'Gaegu', sans-serif;
     }
 
-    body.font-handwritten { --font-family: 'Fredoka', sans-serif; }
+    body.font-handwritten { --font-family: 'Gaegu', sans-serif; }
     body.font-typewriter { --font-family: 'Courier Prime', monospace; }
 
     body {
@@ -54,22 +53,28 @@
       margin-bottom: 4px;
     }
 
+    /* Editable modern header */
     .header {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       margin: 0;
+      cursor: pointer;
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.2s;
+    }
+    .header:hover {
+      border-color: var(--text-muted);
     }
 
-    /* Beautiful, clean tracking timeline banner */
     .subtitle-banner {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.05em;
       margin-bottom: 24px;
       font-weight: 500;
     }
@@ -79,15 +84,12 @@
       color: var(--text-main);
       border-bottom: 1px dashed var(--text-muted);
       cursor: pointer;
-      padding-bottom: 1px;
     }
-    .month-display:hover {
-      color: var(--text-muted);
-    }
+    .month-display:hover { color: var(--text-muted); }
 
     .action-icons {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .icon-btn {
@@ -109,7 +111,7 @@
       transform: scale(1.05);
     }
 
-    /* Smooth Expanding Config Panel */
+    /* Expanding Config Panel */
     .config-panel {
       max-height: 0;
       overflow: hidden;
@@ -122,7 +124,7 @@
     }
     
     .config-panel.open {
-      max-height: 380px;
+      max-height: 440px;
       opacity: 1;
       padding: 14px;
       margin-bottom: 24px;
@@ -130,7 +132,7 @@
     }
 
     .config-panel h4 { 
-      margin: 0 0 12px 0; 
+      margin: 0 0 8px 0; 
       font-size: 11px; 
       color: var(--text-muted); 
       text-transform: uppercase; 
@@ -139,7 +141,7 @@
     
     .config-input {
       width: 92%;
-      padding: 8px 10px;
+      padding: 6px 10px;
       margin-bottom: 10px;
       border: 1px solid var(--border-color);
       border-radius: 8px;
@@ -161,12 +163,12 @@
     }
     .save-btn:active { transform: scale(0.95); }
 
-    /* Mission Grid Layout */
+    /* Mission Rows */
     .mission-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       animation: fadeIn 0.4s ease forwards;
     }
 
@@ -176,27 +178,27 @@
     }
 
     .mission-label {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 500;
     }
 
-    /* Checkbox Series */
+    /* Smaller, Clean Minimalist Checkboxes */
     .checkbox-group {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .custom-check {
-      width: 22px;
-      height: 22px;
+      width: 16px;
+      height: 16px;
       border: 2px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 5px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       background-color: var(--card-bg);
-      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.2);
     }
 
     .custom-check.checked {
@@ -208,7 +210,7 @@
     .custom-check.checked::after {
       content: "✓";
       color: white;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: bold;
     }
 
@@ -217,9 +219,9 @@
       transform: scale(1.1);
     }
 
-    /* Dynamic Rocket Propulsion Track */
+    /* Left-to-Right Rocket Track */
     .progress-container {
-      margin-top: 26px;
+      margin-top: 24px;
       border-top: 2px dashed var(--border-color);
       padding-top: 22px;
     }
@@ -231,7 +233,7 @@
       color: var(--text-muted);
       text-align: center;
       white-space: nowrap;
-      transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      transition: all 0.5s ease;
     }
     
     .finished-text {
@@ -252,37 +254,40 @@
 
   <div class="widget-card">
     <div class="top-actions">
-      <h3 class="header">🚀 MISSION LOG</h3>
+      <!-- Clickable title text fields -->
+      <h3 class="header" id="titleLabel" onclick="toggleConfig()" title="Click to Change Title">Family Flight Log</h3>
       <div class="action-icons">
         <button class="icon-btn" onclick="toggleFont()" title="Switch Font">🔤</button>
-        <button class="icon-btn" onclick="toggleConfig()" title="Customize Tasks">⚙️</button>
+        <button class="icon-btn" onclick="toggleConfig()" title="Customize Menu">⚙️</button>
       </div>
     </div>
     
-    <!-- Dynamic Month Timeline Header Banner -->
     <div class="subtitle-banner">
       <span>🗓️ Target Log:</span>
       <span class="month-display" id="monthLabel" onclick="toggleConfig()" title="Click to Change Month">May 2026</span>
     </div>
     
-    <!-- Smooth Expand Config Dropdown Container -->
+    <!-- Config Dropdown Tray -->
     <div class="config-panel" id="configPanel">
-      <h4>Edit Tracker Target Month:</h4>
+      <h4>Edit Log Title:</h4>
+      <input type="text" class="config-input" id="titleInput" value="Family Flight Log">
+
+      <h4>Edit Target Month:</h4>
       <input type="text" class="config-input" id="monthInput" value="May 2026">
       
-      <h4>Edit Monthly Log Tasks:</h4>
+      <h4>Edit Log Tasks:</h4>
       <input type="text" class="config-input" id="input0" value="⚽ Sport">
       <input type="text" class="config-input" id="input1" value="🏛️ Museum">
       <input type="text" class="config-input" id="input2" value="🌳 Hike">
       <input type="text" class="config-input" id="input3" value="🍔 Cooking">
       <input type="text" class="config-input" id="input4" value="📚 Library">
-      <button class="save-btn" onclick="saveMissions()">Save New Log</button>
+      <button class="save-btn" onclick="saveMissions()">Save Configuration</button>
     </div>
 
     <!-- Active Counters Window Area -->
     <div id="missionsContainer"></div>
 
-    <!-- Animated Progress Window -->
+    <!-- Left-to-Right Progress Bar Window -->
     <div class="progress-container">
       <div class="rocket-track" id="rocket-display"></div>
     </div>
@@ -291,9 +296,11 @@
   <script>
     let defaultMissions = ["⚽ Sport", "🏛️ Museum", "🌳 Hike", "🍔 Cooking", "📚 Library"];
     let defaultMonth = "May 2026";
+    let defaultTitle = "Family Flight Log";
     
     let currentMissions = JSON.parse(localStorage.getItem('familyMissions')) || defaultMissions;
     let currentMonth = localStorage.getItem('familyTrackingMonth') || defaultMonth;
+    let currentTitle = localStorage.getItem('familyTrackingTitle') || defaultTitle;
     
     let checkStates = JSON.parse(localStorage.getItem('familyCheckStates')) || [
       [false, false, false, false],
@@ -308,7 +315,9 @@
     document.body.className = `font-${preferredFont}`;
 
     function renderMissions() {
-      // Set Month Text
+      // Set Text Elements
+      document.getElementById('titleLabel').innerText = currentTitle;
+      document.getElementById('titleInput').value = currentTitle;
       document.getElementById('monthLabel').innerText = currentMonth;
       document.getElementById('monthInput').value = currentMonth;
       
@@ -358,7 +367,8 @@
         display.innerText = "🪐 MISSION ACCOMPLISHED 🚀✨";
       } else {
         display.className = "rocket-track";
-        display.innerText = `${"░".repeat(empty)}🚀${"▬".repeat(filled)} 🔥 ${Math.round(percent * 100)}%`;
+        // Re-engineered string engine to move Left to Right: smoke follows rocket
+        display.innerText = `${"▬".repeat(filled)}🚀${"░".repeat(empty)} 🔥 ${Math.round(percent * 100)}%`;
       }
     }
 
@@ -380,6 +390,13 @@
     }
 
     function saveMissions() {
+      // Save custom log title configuration
+      const newTitle = document.getElementById('titleInput').value.trim();
+      if(newTitle) {
+        currentTitle = newTitle;
+        localStorage.setItem('familyTrackingTitle', currentTitle);
+      }
+
       // Save custom month input
       const newMonth = document.getElementById('monthInput').value.trim();
       if(newMonth) {
@@ -387,20 +404,27 @@
         localStorage.setItem('familyTrackingMonth', currentMonth);
       }
 
+      // Check if tasks were modified to see if checkbox wipe is needed
+      let tasksChanged = false;
       for (let i = 0; i < 5; i++) {
-        currentMissions[i] = document.getElementById(`input${i}`).value;
+        const newVal = document.getElementById(`input${i}`).value;
+        if (currentMissions[i] !== newVal) tasksChanged = true;
+        currentMissions[i] = newVal;
       }
+      
       localStorage.setItem('familyMissions', JSON.stringify(currentMissions));
       
-      // Reset checkboxes for a clean month log template execution
-      checkStates = [
-        [false, false, false, false],
-        [false, false, false, false],
-        [false, false, false, false],
-        [false, false, false, false],
-        [false, false, false, false]
-      ];
-      localStorage.setItem('familyCheckStates', JSON.stringify(checkStates));
+      // Wipe checks ONLY if they fully clear/edit specific tracking text categories
+      if (tasksChanged) {
+        checkStates = [
+          [false, false, false, false],
+          [false, false, false, false],
+          [false, false, false, false],
+          [false, false, false, false],
+          [false, false, false, false]
+        ];
+        localStorage.setItem('familyCheckStates', JSON.stringify(checkStates));
+      }
       
       renderMissions();
       toggleConfig();
