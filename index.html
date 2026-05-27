@@ -3,34 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Family Mission Control</title>
-  <!-- Importing a cute, highly legible handwritten font -->
+  <title>Monthly Mission Control</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Courier+Prime&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      /* Minimalist, soft color palette */
       --bg-color: #faf9f6;
       --card-bg: #ffffff;
       --border-color: #e8e7e3;
       --text-main: #3c3b38;
       --text-muted: #8c8a82;
+      --accent-color: #3c3b38;
       --btn-bg: #f5f4f0;
       --btn-hover: #ebeae4;
-      
-      /* Default font pairing styles */
-      --font-family: 'Fredoka', sans-serif; /* Start with clean handwritten */
-    }
-
-    /* System class overrides for toggling fonts */
-    body.font-handwritten {
       --font-family: 'Fredoka', sans-serif;
     }
-    body.font-typewriter {
-      --font-family: 'Courier Prime', monospace;
-    }
+
+    body.font-handwritten { --font-family: 'Fredoka', sans-serif; }
+    body.font-typewriter { --font-family: 'Courier Prime', monospace; }
 
     body {
       background-color: transparent;
@@ -41,37 +33,61 @@
       justify-content: center;
       align-items: center;
       color: var(--text-main);
-      transition: font-family 0.2s ease;
+      transition: font-family 0.3s ease;
     }
 
     .widget-card {
       background: var(--card-bg);
       border: 2px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 24px;
-      width: 320px;
+      width: 350px;
       position: relative;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.01);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    /* Top Action Bar Group */
     .top-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 4px;
     }
 
     .header {
       font-size: 16px;
       font-weight: 600;
       letter-spacing: 0.05em;
-      color: var(--text-main);
       margin: 0;
+    }
+
+    /* Beautiful, clean tracking timeline banner */
+    .subtitle-banner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .month-display {
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 1px dashed var(--text-muted);
+      cursor: pointer;
+      padding-bottom: 1px;
+    }
+    .month-display:hover {
+      color: var(--text-muted);
     }
 
     .action-icons {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
 
     .icon-btn {
@@ -79,9 +95,9 @@
       border: none;
       font-size: 16px;
       cursor: pointer;
-      padding: 4px;
+      padding: 6px;
       color: var(--text-muted);
-      border-radius: 6px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -90,104 +106,132 @@
     .icon-btn:hover {
       color: var(--text-main);
       background-color: var(--btn-bg);
+      transform: scale(1.05);
     }
 
-    /* Configuration Panel Styling */
+    /* Smooth Expanding Config Panel */
     .config-panel {
-      display: none;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
       background: var(--btn-bg);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 20px;
+      border-radius: 12px;
+      padding: 0 14px;
+      margin-bottom: 0;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     }
+    
+    .config-panel.open {
+      max-height: 380px;
+      opacity: 1;
+      padding: 14px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-color);
+    }
+
     .config-panel h4 { 
-      margin: 0 0 10px 0; 
-      font-size: 12px; 
+      margin: 0 0 12px 0; 
+      font-size: 11px; 
       color: var(--text-muted); 
       text-transform: uppercase; 
       letter-spacing: 0.05em; 
     }
+    
     .config-input {
-      width: 90%;
-      padding: 6px 8px;
-      margin-bottom: 8px;
+      width: 92%;
+      padding: 8px 10px;
+      margin-bottom: 10px;
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 8px;
       font-family: var(--font-family);
       font-size: 13px;
+      outline: none;
     }
+
     .save-btn {
       background-color: var(--text-main);
       color: white;
       border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 12px;
       font-family: var(--font-family);
+      transition: transform 0.1s ease;
     }
+    .save-btn:active { transform: scale(0.95); }
 
-    /* Counter Rows */
+    /* Mission Grid Layout */
     .mission-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .mission-label {
       font-size: 14px;
       font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    .controls {
+    /* Checkbox Series */
+    .checkbox-group {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      gap: 6px;
     }
 
-    /* Rounded Minimalist Buttons */
-    .counter-btn {
-      background-color: var(--btn-bg);
-      border: none;
-      border-radius: 50%;
-      width: 26px;
-      height: 26px;
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-      color: var(--text-main);
       display: flex;
-      justify-content: center;
       align-items: center;
-      transition: background-color 0.1s ease;
-    }
-    .counter-btn:hover { background-color: var(--btn-hover); }
-
-    .counter-val {
-      font-size: 13px;
-      font-weight: 600;
-      min-width: 28px;
-      text-align: center;
+      justify-content: center;
+      background-color: var(--card-bg);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2);
     }
 
-    /* Dynamic Rocket Graphic Panel */
+    .custom-check.checked {
+      background-color: var(--text-main);
+      border-color: var(--text-main);
+      transform: scale(1.05);
+    }
+
+    .custom-check.checked::after {
+      content: "✓";
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .custom-check:hover {
+      border-color: var(--text-muted);
+      transform: scale(1.1);
+    }
+
+    /* Dynamic Rocket Propulsion Track */
     .progress-container {
-      margin-top: 24px;
+      margin-top: 26px;
       border-top: 2px dashed var(--border-color);
-      padding-top: 20px;
+      padding-top: 22px;
     }
 
     .rocket-track {
-      font-family: monospace; /* Keep tracks lined up cleanly */
+      font-family: monospace;
       font-size: 14px;
       letter-spacing: 2px;
       color: var(--text-muted);
       text-align: center;
       white-space: nowrap;
+      transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
     }
     
     .finished-text {
@@ -195,37 +239,50 @@
       font-weight: 600;
       text-align: center;
       letter-spacing: 0.02em;
+      animation: popCelebrate 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popCelebrate {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
-<body class="font-handwritten"> <!-- Defaulting to Handwritten view -->
+<body class="font-handwritten">
 
   <div class="widget-card">
     <div class="top-actions">
       <h3 class="header">🚀 MISSION LOG</h3>
       <div class="action-icons">
-        <!-- Font Toggle Button -->
         <button class="icon-btn" onclick="toggleFont()" title="Switch Font">🔤</button>
-        <!-- Gear Config Button -->
         <button class="icon-btn" onclick="toggleConfig()" title="Customize Tasks">⚙️</button>
       </div>
     </div>
     
-    <!-- Config Menu -->
+    <!-- Dynamic Month Timeline Header Banner -->
+    <div class="subtitle-banner">
+      <span>🗓️ Target Log:</span>
+      <span class="month-display" id="monthLabel" onclick="toggleConfig()" title="Click to Change Month">May 2026</span>
+    </div>
+    
+    <!-- Smooth Expand Config Dropdown Container -->
     <div class="config-panel" id="configPanel">
-      <h4>Edit Missions:</h4>
+      <h4>Edit Tracker Target Month:</h4>
+      <input type="text" class="config-input" id="monthInput" value="May 2026">
+      
+      <h4>Edit Monthly Log Tasks:</h4>
       <input type="text" class="config-input" id="input0" value="⚽ Sport">
       <input type="text" class="config-input" id="input1" value="🏛️ Museum">
       <input type="text" class="config-input" id="input2" value="🌳 Hike">
       <input type="text" class="config-input" id="input3" value="🍔 Cooking">
       <input type="text" class="config-input" id="input4" value="📚 Library">
-      <button class="save-btn" onclick="saveMissions()">Save Layout</button>
+      <button class="save-btn" onclick="saveMissions()">Save New Log</button>
     </div>
 
-    <!-- Active Counters -->
+    <!-- Active Counters Window Area -->
     <div id="missionsContainer"></div>
 
-    <!-- Progress Track -->
+    <!-- Animated Progress Window -->
     <div class="progress-container">
       <div class="rocket-track" id="rocket-display"></div>
     </div>
@@ -233,49 +290,62 @@
 
   <script>
     let defaultMissions = ["⚽ Sport", "🏛️ Museum", "🌳 Hike", "🍔 Cooking", "📚 Library"];
+    let defaultMonth = "May 2026";
     
-    // Load state memory
     let currentMissions = JSON.parse(localStorage.getItem('familyMissions')) || defaultMissions;
-    let scores = JSON.parse(localStorage.getItem('familyScores')) || [0, 0, 0, 0, 0];
+    let currentMonth = localStorage.getItem('familyTrackingMonth') || defaultMonth;
+    
+    let checkStates = JSON.parse(localStorage.getItem('familyCheckStates')) || [
+      [false, false, false, false],
+      [false, false, false, false],
+      [false, false, false, false],
+      [false, false, false, false],
+      [false, false, false, false]
+    ];
     let preferredFont = localStorage.getItem('widgetFont') || 'handwritten';
     
-    const maxPerMission = 4;
     const totalMaxPoints = 20;
-
-    // Apply preferred font family layout on initialization
     document.body.className = `font-${preferredFont}`;
 
     function renderMissions() {
+      // Set Month Text
+      document.getElementById('monthLabel').innerText = currentMonth;
+      document.getElementById('monthInput').value = currentMonth;
+      
       const container = document.getElementById('missionsContainer');
       container.innerHTML = '';
       
-      currentMissions.forEach((mission, index) => {
+      currentMissions.forEach((mission, mIndex) => {
+        let checkboxesHTML = '';
+        for (let cIndex = 0; cIndex < 4; cIndex++) {
+          const isChecked = checkStates[mIndex][cIndex] ? 'checked' : '';
+          checkboxesHTML += `
+            <div class="custom-check ${isChecked}" 
+                 onclick="toggleCheck(${mIndex}, ${cIndex})">
+            </div>`;
+        }
+
         container.innerHTML += `
-          <div class="mission-row">
+          <div class="mission-row" style="animation-delay: ${mIndex * 0.05}s">
             <div class="mission-label">${mission}</div>
-            <div class="controls">
-              <button class="counter-btn" onclick="changeCount(${index}, -1)">-</button>
-              <span class="counter-val" id="val-${index}">${scores[index]}/4</span>
-              <button class="counter-btn" onclick="changeCount(${index}, 1)">+</button>
+            <div class="checkbox-group">
+              ${checkboxesHTML}
             </div>
           </div>
         `;
-        document.getElementById(`input${index}`).value = mission;
+        document.getElementById(`input${mIndex}`).value = mission;
       });
       updateRocketBar();
     }
 
-    function changeCount(index, amount) {
-      if (scores[index] + amount >= 0 && scores[index] + amount <= maxPerMission) {
-        scores[index] += amount;
-        document.getElementById(`val-${index}`).innerText = `${scores[index]}/4`;
-        localStorage.setItem('familyScores', JSON.stringify(scores));
-        updateRocketBar();
-      }
+    function toggleCheck(mIndex, cIndex) {
+      checkStates[mIndex][cIndex] = !checkStates[mIndex][cIndex];
+      localStorage.setItem('familyCheckStates', JSON.stringify(checkStates));
+      renderMissions();
     }
 
     function updateRocketBar() {
-      const totalPoints = scores.reduce((a, b) => a + b, 0);
+      const totalPoints = checkStates.flat().filter(Boolean).length;
       const percent = totalPoints / totalMaxPoints;
       
       const barLength = 8;
@@ -294,7 +364,7 @@
 
     function toggleConfig() {
       const panel = document.getElementById('configPanel');
-      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+      panel.classList.toggle('open');
     }
 
     function toggleFont() {
@@ -306,17 +376,31 @@
         document.body.className = 'font-handwritten';
         localStorage.setItem('widgetFont', 'handwritten');
       }
-      // Re-render form inputs to match styling
       renderMissions();
     }
 
     function saveMissions() {
+      // Save custom month input
+      const newMonth = document.getElementById('monthInput').value.trim();
+      if(newMonth) {
+        currentMonth = newMonth;
+        localStorage.setItem('familyTrackingMonth', currentMonth);
+      }
+
       for (let i = 0; i < 5; i++) {
         currentMissions[i] = document.getElementById(`input${i}`).value;
       }
       localStorage.setItem('familyMissions', JSON.stringify(currentMissions));
-      scores = [0, 0, 0, 0, 0];
-      localStorage.setItem('familyScores', JSON.stringify(scores));
+      
+      // Reset checkboxes for a clean month log template execution
+      checkStates = [
+        [false, false, false, false],
+        [false, false, false, false],
+        [false, false, false, false],
+        [false, false, false, false],
+        [false, false, false, false]
+      ];
+      localStorage.setItem('familyCheckStates', JSON.stringify(checkStates));
       
       renderMissions();
       toggleConfig();
